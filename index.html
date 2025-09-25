@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cubo 3D con Frases</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: url("fondo.jpg") no-repeat center center fixed;
+      background-size: cover;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* 🔹 Frases más alejadas del cubo */
+    .frases {
+      position: absolute;
+      left: 40px;  /* antes 20px → más lejos del cubo */
+      top: 0;
+      width: 200px;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .frases .contenedor {
+      display: flex;
+      flex-direction: column;
+      animation: scroll 20s linear infinite; /* más lento */
+    }
+
+    .frases p {
+      font-size: 20px;
+      font-weight: bold;
+      color: white;
+      text-shadow: 2px 2px 5px black;
+      margin: 60px 0; /* más espacio entre frases */
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    /* 🔹 Animación vertical infinita (de arriba hacia abajo) */
+    @keyframes scroll {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+
+    /* 🔹 Escena y cubo */
+    .scene {
+      width: 150px;
+      height: 150px;
+      perspective: 1000px;
+      z-index: 2;
+    }
+
+    .cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-20deg) rotateY(20deg);
+    }
+
+    .face {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      backface-visibility: hidden;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    .face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Caras del cubo */
+    .front  { transform: rotateY(0deg) translateZ(75px); }
+    .back   { transform: rotateY(180deg) translateZ(75px); }
+    .left   { transform: rotateY(-90deg) translateZ(75px); }
+    .right  { transform: rotateY(90deg) translateZ(75px); }
+    .top    { transform: rotateX(90deg) translateZ(75px); }
+    .bottom { transform: rotateX(-90deg) translateZ(75px); }
+
+    /* 🔹 Controles */
+    .controls {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 3;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.8);
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: rgba(255, 255, 255, 1);
+    }
+  </style>
+</head>
+<body>
+  <!-- Frases a la izquierda -->
+  <div class="frases">
+    <div class="contenedor">
+      <p>Para poder<br> moshtralte una <br>poca más de<br> mi caliño ya vv✨</p>
+      <p>tqm ya buapa 💖</p>
+      <p>A la siguiente<br> te doy <br>el cubo en físico<br> ya vv 🌟</p>
+    </div>
+  </div>
+
+  <!-- Cubo -->
+  <div class="scene">
+    <div class="cube" id="cube">
+      <div class="face front"><img src="fototeta.jpg"></div>
+      <div class="face back"><img src="ft6.jpg"></div>
+      <div class="face left"><img src="ft5.jpg"></div>
+      <div class="face right"><img src="foto1.jpg"></div>
+      <div class="face top"><img src="ft2.jpg"></div>
+      <div class="face bottom"><img src="ft3.jpg"></div>
+    </div>
+  </div>
+
+  <!-- Botón abajo -->
+  <div class="controls">
+    <button id="rotateBtn">⏸ Parar</button>
+    <audio id="music" autoplay loop>
+      <source src="the-way-home-6674.mp3" type="audio/mpeg">
+      Tu navegador no soporta el audio.
+    </audio>
+  </div>
+
+  <script>
+    const cube = document.getElementById("cube");
+    const rotateBtn = document.getElementById("rotateBtn");
+    let rotateX = -20;
+    let rotateY = 20;
+    let autoRotate = true;
+    let interval;
+
+    // 🔹 Rotación del cubo más lenta
+    function startRotation() {
+      interval = setInterval(() => {
+        rotateY += 0.3;   // velocidad lenta
+        rotateX += 0.1;   // velocidad lenta
+        cube.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      }, 30);
+    }
+
+    function stopRotation() {
+      clearInterval(interval);
+    }
+
+    startRotation();
+
+    // Botón para girar / parar
+    rotateBtn.addEventListener("click", () => {
+      autoRotate = !autoRotate;
+      if (autoRotate) {
+        startRotation();
+        rotateBtn.textContent = "⏸ Parar";
+      } else {
+        stopRotation();
+        rotateBtn.textContent = "▶ Girar";
+      }
+    });
+  </script>
+</body>
+</html>
